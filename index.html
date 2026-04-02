@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dr. Ashok S. Shettar - Faculty Profile</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#1F2937', // Deep grey/black from KLE logo
+                        accent: '#BE1E2D', // KLE Red from the logo
+                        surface: '#F8FAFC',
+                    },
+                    boxShadow: {
+                        'soft': '0 8px 30px rgba(0, 0, 0, 0.04)',
+                        'card': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'floating': '0 10px 40px -10px rgba(10, 37, 64, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS for Animations & Micro-interactions -->
+    <style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Hide scrollbar for a cleaner look but allow scrolling */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+
+        /* Ripple Effect for Buttons */
+        .btn-ripple {
+            position: relative;
+            overflow: hidden;
+            transform: translate3d(0,0,0);
+        }
+        
+        .btn-ripple::after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform .5s, opacity 1s;
+        }
+        
+        .btn-ripple:active::after {
+            transform: scale(0, 0);
+            opacity: 0.3;
+            transition: 0s;
+        }
+    </style>
+</head>
+<body class="bg-surface text-slate-800 antialiased min-h-screen pb-28">
+
+    <!-- Subtle Background Elements -->
+    <div class="fixed top-0 left-0 w-full h-64 bg-gradient-to-b from-slate-100 to-transparent -z-10"></div>
+
+    <!-- Main Container -->
+    <main class="max-w-lg mx-auto px-5 pt-8">
+
+        <!-- 1. HERO SECTION -->
+        <header class="flex flex-col items-center text-center animate-fade-in relative z-10">
+            <!-- University Logo -->
+            <div class="mb-8 flex items-center justify-center w-full px-4">
+                <a href="https://www.kletech.ac.in" target="_blank" class="inline-block transition-transform hover:scale-[1.02] active:scale-95" title="Visit KLE Tech Website">
+                    <img src="download%20(1).png" alt="KLE Technological University" class="h-16 md:h-20 w-auto object-contain drop-shadow-sm" style="min-width: 200px; min-height: 60px;">
+                </a>
+            </div>
+
+            <!-- Profile Image -->
+            <div class="relative mb-5">
+                <div class="w-36 h-36 rounded-full p-1 bg-white shadow-soft">
+                    <img src="1607438530267.jpg" 
+                         alt="Dr. Ashok S. Shettar" 
+                         class="w-full h-full object-cover rounded-full">
+                </div>
+                <!-- Status indicator -->
+                <div class="absolute bottom-3 right-3 w-5 h-5 bg-green-500 border-4 border-white rounded-full"></div>
+            </div>
+
+            <!-- Name & Title -->
+            <h1 class="text-2xl font-bold text-navy tracking-tight mb-1">Dr. Ashok S. Shettar</h1>
+            <p class="text-accent font-medium mb-1">Pro-Chancellor</p>
+            <p class="text-sm text-slate-500 mb-6">KLE Technological University - Hubballi</p>
+
+            <!-- Primary Action: Save Contact -->
+            <button id="saveContactBtn" class="btn-ripple w-full max-w-xs flex items-center justify-center gap-2 bg-accent text-white py-3.5 px-6 rounded-2xl shadow-floating hover:bg-red-800 transition-all active:scale-[0.98]">
+                <i data-lucide="user-plus" class="w-5 h-5"></i>
+                <span class="font-medium">Save to Contacts</span>
+            </button>
+        </header>
+
+        <!-- Spacer -->
+        <div class="h-10"></div>
+
+        <!-- 3. ABOUT SECTION -->
+        <section class="reveal">
+            <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3 ml-1">About</h2>
+            <div class="bg-white rounded-2xl p-6 shadow-card border border-slate-50/50">
+                <p class="text-slate-600 text-[15px] leading-relaxed">
+                    Dr. Ashok S. Shettar is a visionary leader with over 35 years of experience in engineering education and administration. He spearheaded the strategic transformation of BVB College into KLE Technological University and has been instrumental in shaping national education policies, including AICTE reforms and NEP-2020 implementation. He is a recognized expert in strategic institutional development, outcome-based education, and nurturing entrepreneurial ecosystems in Tier-II cities.
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. ACADEMIC INFORMATION -->
+        <section class="mt-8">
+            <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3 ml-1 reveal">Experience & Education</h2>
+            <div class="grid gap-4">
+                
+                <!-- Experience 1 -->
+                <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-50/50 flex items-start gap-4 reveal delay-100">
+                    <div class="bg-red-50 p-2.5 rounded-xl text-accent">
+                        <i data-lucide="briefcase" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-navy mb-1 text-[15px]">Pro-Chancellor</h3>
+                        <p class="text-sm text-slate-500 leading-snug">KLE Technological University<br>Aug 2024 - Present</p>
+                    </div>
+                </div>
+
+                <!-- Experience 2 -->
+                <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-50/50 flex items-start gap-4 reveal delay-200">
+                    <div class="bg-red-50 p-2.5 rounded-xl text-accent">
+                        <i data-lucide="building" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-navy mb-1 text-[15px]">Vice Chancellor</h3>
+                        <p class="text-sm text-slate-500 leading-snug">KLE Technological University<br>Nov 2001 - Aug 2024 (22+ years)</p>
+                    </div>
+                </div>
+
+                <!-- Qualifications -->
+                <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-50/50 flex items-start gap-4 reveal delay-300">
+                    <div class="bg-slate-100 p-2.5 rounded-xl text-navy">
+                        <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-navy mb-1 text-[15px]">Education</h3>
+                        <p class="text-sm text-slate-500 leading-snug">Ph.D. in Civil Engineering<br>Indian Institute of Science (IISc), Bangalore (1990 - 1994)</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- AWARDS & HONORS (NEW SECTION) -->
+        <section class="mt-8 reveal">
+            <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3 ml-1">Awards & Leadership</h2>
+            <div class="bg-white rounded-2xl p-2 shadow-card border border-slate-50/50">
+                
+                <div class="flex items-start gap-4 p-4 hover:bg-slate-50 transition-colors rounded-xl">
+                    <i data-lucide="medal" class="w-5 h-5 text-accent flex-shrink-0 mt-0.5"></i>
+                    <div>
+                        <h3 class="font-medium text-navy text-[15px]">Rajyotsava Award (2020)</h3>
+                        <p class="text-xs text-slate-500 mt-1">Conferred by the Government of Karnataka for immense contributions in the field of education.</p>
+                    </div>
+                </div>
+                
+                <div class="h-px bg-slate-100 mx-4"></div>
+                
+                <div class="flex items-start gap-4 p-4 hover:bg-slate-50 transition-colors rounded-xl">
+                    <i data-lucide="award" class="w-5 h-5 text-navy flex-shrink-0 mt-0.5"></i>
+                    <div>
+                        <h3 class="font-medium text-navy text-[15px]">'Techno-visionary' Lifetime Achievement (2018)</h3>
+                        <p class="text-xs text-slate-500 mt-1">Honored by the Indian Electronics and Semiconductor Association (IESA).</p>
+                    </div>
+                </div>
+
+                <div class="h-px bg-slate-100 mx-4"></div>
+                
+                <div class="flex items-start gap-4 p-4 hover:bg-slate-50 transition-colors rounded-xl">
+                    <i data-lucide="users" class="w-5 h-5 text-accent flex-shrink-0 mt-0.5"></i>
+                    <div>
+                        <h3 class="font-medium text-navy text-[15px]">National Leadership Roles</h3>
+                        <p class="text-xs text-slate-500 mt-1">Chairman of AICTE National Committee on Exam Reforms & Member of AICTE NEP-2020 Strategy Committee.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. PUBLICATIONS -->
+        <section class="mt-8 reveal">
+            <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3 ml-1">Recent Publications</h2>
+            <div class="bg-white rounded-2xl p-2 shadow-card border border-slate-50/50">
+                
+                <a href="#" class="block p-4 rounded-xl hover:bg-slate-50 transition-colors group">
+                    <div class="flex justify-between items-start gap-4">
+                        <div>
+                            <h3 class="font-medium text-navy text-[15px] group-hover:text-accent transition-colors">Strategic Implementation of Outcome-Based Education in Tier-II Indian Engineering Institutions</h3>
+                            <p class="text-xs text-slate-400 mt-1">Journal of Engineering Education Transformations • 2023</p>
+                        </div>
+                        <i data-lucide="external-link" class="w-4 h-4 text-slate-300 group-hover:text-accent transition-colors flex-shrink-0 mt-1"></i>
+                    </div>
+                </a>
+                
+                <div class="h-px bg-slate-100 mx-4"></div>
+                
+                <a href="#" class="block p-4 rounded-xl hover:bg-slate-50 transition-colors group">
+                    <div class="flex justify-between items-start gap-4">
+                        <div>
+                            <h3 class="font-medium text-navy text-[15px] group-hover:text-accent transition-colors">Nurturing Entrepreneurial Ecosystems in Academic Institutions: The KLE Tech Model</h3>
+                            <p class="text-xs text-slate-400 mt-1">International Conference on Innovation & Entrepreneurship • 2021</p>
+                        </div>
+                        <i data-lucide="external-link" class="w-4 h-4 text-slate-300 group-hover:text-accent transition-colors flex-shrink-0 mt-1"></i>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- 6. CONTACT & SOCIAL LINKS (NEW) -->
+        <section class="mt-8 reveal">
+            <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3 ml-1">Contact & Connect</h2>
+            <div class="grid grid-cols-2 gap-3">
+                
+                <!-- Call -->
+                <a href="tel:+917483232936" class="bg-white rounded-2xl p-4 shadow-card border border-slate-50/50 flex flex-col items-center text-center gap-2 hover:border-accent transition-colors group">
+                    <div class="bg-slate-50 p-3 rounded-full text-navy group-hover:bg-red-50 group-hover:text-accent transition-colors">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 mb-0.5">Call</p>
+                        <p class="text-[13px] font-semibold text-navy">+91 7483232936</p>
+                    </div>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:vc@kletech.ac.in" class="bg-white rounded-2xl p-4 shadow-card border border-slate-50/50 flex flex-col items-center text-center gap-2 hover:border-accent transition-colors group">
+                    <div class="bg-slate-50 p-3 rounded-full text-navy group-hover:bg-red-50 group-hover:text-accent transition-colors">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 mb-0.5">Email</p>
+                        <p class="text-[13px] font-semibold text-navy break-all">vc@kletech.ac.in</p>
+                    </div>
+                </a>
+
+                <!-- WhatsApp -->
+                <a href="https://wa.me/917483232936" target="_blank" class="bg-white rounded-2xl p-4 shadow-card border border-slate-50/50 flex flex-col items-center text-center gap-2 hover:border-accent transition-colors group">
+                    <div class="bg-slate-50 p-3 rounded-full text-navy group-hover:bg-red-50 group-hover:text-accent transition-colors">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 mb-0.5">WhatsApp</p>
+                        <p class="text-[13px] font-semibold text-navy">Message</p>
+                    </div>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/ashok-shettar-943b89143/" target="_blank" class="bg-white rounded-2xl p-4 shadow-card border border-slate-50/50 flex flex-col items-center text-center gap-2 hover:border-accent transition-colors group">
+                    <div class="bg-slate-50 p-3 rounded-full text-navy group-hover:bg-red-50 group-hover:text-accent transition-colors">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 mb-0.5">LinkedIn</p>
+                        <p class="text-[13px] font-semibold text-navy">Connect</p>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- 7. STUDENT INTERACTION FORM -->
+        <section class="mt-8 reveal">
+            <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3 ml-1">Send a Message</h2>
+            <div class="bg-white rounded-2xl p-6 shadow-card border border-slate-50/50">
+                <form id="contactForm" class="space-y-4">
+                    <div>
+                        <input type="text" id="senderName" placeholder="Your Name" required
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all placeholder:text-slate-400">
+                    </div>
+                    <div>
+                        <input type="email" id="senderEmail" placeholder="Your Email" required
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all placeholder:text-slate-400">
+                    </div>
+                    <div>
+                        <textarea id="senderMessage" placeholder="Message or Inquiry..." rows="3" required
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all placeholder:text-slate-400 resize-none"></textarea>
+                    </div>
+                    <button type="submit" id="submitBtn" class="btn-ripple w-full bg-accent text-white font-medium py-3 rounded-xl hover:bg-red-800 transition-colors flex items-center justify-center gap-2">
+                        <span id="btnText">Send via WhatsApp</span>
+                        <i data-lucide="message-circle" id="btnIcon" class="w-4 h-4"></i>
+                        <i data-lucide="loader-2" id="btnSpinner" class="w-4 h-4 animate-spin hidden"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 7. UNIVERSITY LINK -->
+        <div class="mt-10 mb-8 flex justify-center reveal">
+            <a href="https://www.kletech.ac.in" target="_blank" class="text-sm font-medium text-slate-500 hover:text-navy transition-colors flex items-center gap-2">
+                Visit KLE Tech Website <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+
+        <!-- 8. FOOTER -->
+        <footer class="text-center pb-8 reveal">
+            <div class="flex items-center justify-center gap-1.5 opacity-50">
+                <i data-lucide="nfc" class="w-3.5 h-3.5"></i>
+                <p class="text-[11px] font-medium tracking-wider uppercase">Powered by NeoDraft Smart NFC</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Scroll Reveal Animation Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-slide-up');
+                    observer.unobserve(entry.target); // Run once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Form Submission to WhatsApp
+        const form = document.getElementById('contactForm');
+        const btnText = document.getElementById('btnText');
+        const btnIcon = document.getElementById('btnIcon');
+        const btnSpinner = document.getElementById('btnSpinner');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('senderName').value;
+            const email = document.getElementById('senderEmail').value;
+            const message = document.getElementById('senderMessage').value;
+
+            // Format WhatsApp Message
+            const whatsappNumber = "917483232936"; // Dr. Shettar's number
+            const textContent = `Hello Dr. Shettar,\nI am reaching out via your NFC Profile.\n\n*Name:* ${name}\n*Email:* ${email}\n*Message:* ${message}`;
+            const encodedText = encodeURIComponent(textContent);
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedText}`;
+            
+            // Loading State (UX feedback)
+            btnText.textContent = 'Redirecting...';
+            btnIcon.classList.add('hidden');
+            btnSpinner.classList.remove('hidden');
+            submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+            
+            // Redirect to WhatsApp after a tiny delay
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank');
+                
+                // Reset form state
+                btnSpinner.classList.add('hidden');
+                btnIcon.classList.remove('hidden');
+                btnText.textContent = 'Send via WhatsApp';
+                submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+                form.reset();
+            }, 600);
+        });
+
+        // Save Contact (vCard) Functionality
+        const saveContactBtn = document.getElementById('saveContactBtn');
+        if (saveContactBtn) {
+            saveContactBtn.addEventListener('click', () => {
+                const vcardData = `BEGIN:VCARD
+VERSION:3.0
+N:Shettar;Ashok;S.;Dr.;
+FN:Dr. Ashok S. Shettar
+ORG:KLE Technological University
+TITLE:Pro-Chancellor
+TEL;TYPE=WORK,VOICE:+917483232936
+EMAIL;TYPE=PREF,INTERNET:vc@kletech.ac.in
+URL:https://www.kletech.ac.in
+END:VCARD`;
+
+                // Create a Blob from the vCard data
+                const blob = new Blob([vcardData], { type: 'text/vcard' });
+                const url = window.URL.createObjectURL(blob);
+                
+                // Create a temporary link element to trigger the download
+                const link = document.createElement('a');
+                link.style.display = 'none';
+                link.href = url;
+                link.download = 'Dr_Ashok_Shettar.vcf';
+                
+                document.body.appendChild(link);
+                link.click();
+                
+                // Clean up the DOM and object URL
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(link);
+
+                // UX Feedback
+                const originalContent = saveContactBtn.innerHTML;
+                saveContactBtn.innerHTML = `<i data-lucide="check-circle" class="w-5 h-5"></i><span class="font-medium">Downloaded!</span>`;
+                lucide.createIcons(); // re-render the new check-circle icon
+                
+                setTimeout(() => {
+                    saveContactBtn.innerHTML = originalContent;
+                    lucide.createIcons();
+                }, 2500);
+            });
+        }
+    </script>
+</body>
+</html>
